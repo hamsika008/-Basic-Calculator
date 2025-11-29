@@ -1,21 +1,27 @@
-function calculate(){
-    const num1=parseFloat(document.getElementById('num1').value);
-    const num2=parseFloat(document.getElementById('num2').value);
-    const operator=document.getElementById('operator').value;
-    let result=0;
-    if(operator==='+'){
-        result=num1+num2;
-    }
-    else if(operator==='-'){
-        result=num1-num2;
-    }
-    else if(operator==='*'){
-        result=num1*num2;
-    }
-     else if(operator==='/'){
-        result=num1/num2;
-    }
-CSSMediaRulecmd
+function calculate() {
+    const num1 = parseFloat(document.getElementById('num1').value);
+    const num2 = parseFloat(document.getElementById('num2').value);
+    const operator = document.getElementById('operator').value;
 
-    document.getElementById('result').textContent=`Result:${result}`;
+    let result = 0;
+
+    if (operator === '+') {
+        result = num1 + num2;
+    } 
+    else if (operator === '-') {
+        result = num1 - num2;
+    } 
+    else if (operator === '*') {
+        result = num1 * num2;
+    } 
+    else if (operator === '/') {
+        if (num2 === 0) {
+            result = "Cannot divide by zero!";
+        } else {
+            result = num1 / num2;
+        }
+    }
+
+
+    document.getElementById('result').textContent = `Result: ${result}`;
 }
